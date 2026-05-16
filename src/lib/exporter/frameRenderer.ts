@@ -72,6 +72,7 @@ interface FrameRenderConfig {
 	motionBlurAmount?: number;
 	borderRadius?: number;
 	padding?: number;
+	fullscreen?: boolean;
 	cropRegion: CropRegion;
 	videoWidth: number;
 	videoHeight: number;
@@ -238,6 +239,10 @@ export class FrameRenderer {
 	}
 
 	private async setupBackground(): Promise<void> {
+		if (this.config.fullscreen) {
+			this.backgroundSprite = null;
+			return;
+		}
 		const wallpaper = this.config.wallpaper;
 
 		const bgCanvas = document.createElement("canvas");

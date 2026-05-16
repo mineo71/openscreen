@@ -54,7 +54,9 @@
 		"uploadCustom": "上傳自訂",
 		"gradientLabel": "漸層 {{index}}",
 		"colorWheel": "色輪",
-		"colorPalette": "調色盤"
+		"colorPalette": "調色盤",
+		"fullscreen": "全螢幕影片",
+		"fullscreenHint": "輸出符合影片尺寸，無背景"
 	},
 	"crop": {
 		"title": "裁剪",

@@ -42,6 +42,7 @@ interface GifExporterConfig {
 	borderRadius?: number;
 	padding?: number;
 	videoPadding?: number;
+	fullscreen?: boolean;
 	cropRegion: CropRegion;
 	webcamLayoutPreset?: WebcamLayoutPreset;
 	webcamMaskShape?: import("@/components/video-editor/types").WebcamMaskShape;
@@ -150,6 +151,7 @@ export class GifExporter {
 				motionBlurAmount: this.config.motionBlurAmount,
 				borderRadius: this.config.borderRadius,
 				padding: this.config.padding,
+				fullscreen: this.config.fullscreen,
 				cropRegion: this.config.cropRegion,
 				videoWidth: videoInfo.width,
 				videoHeight: videoInfo.height,

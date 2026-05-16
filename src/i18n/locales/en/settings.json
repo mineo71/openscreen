@@ -47,7 +47,9 @@
 		"uploadCustom": "Upload Custom",
 		"gradientLabel": "Gradient {{index}}",
 		"colorWheel": "Color Wheel",
-		"colorPalette": "Color Palette"
+		"colorPalette": "Color Palette",
+		"fullscreen": "Fullscreen video",
+		"fullscreenHint": "Output matches video size, no background"
 	},
 	"crop": {
 		"title": "Crop",

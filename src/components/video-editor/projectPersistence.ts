@@ -65,6 +65,7 @@ export interface ProjectEditorState {
 	motionBlurAmount: number;
 	borderRadius: number;
 	padding: number;
+	fullscreen: boolean;
 	cropRegion: CropRegion;
 	zoomRegions: ZoomRegion[];
 	trimRegions: TrimRegion[];
@@ -452,6 +453,7 @@ export function normalizeProjectEditor(editor: Partial<ProjectEditorState>): Pro
 				: 0,
 		borderRadius: typeof editor.borderRadius === "number" ? editor.borderRadius : 0,
 		padding: isFiniteNumber(editor.padding) ? clamp(editor.padding, 0, 100) : 50,
+		fullscreen: typeof editor.fullscreen === "boolean" ? editor.fullscreen : false,
 		cropRegion: {
 			x: cropX,
 			y: cropY,

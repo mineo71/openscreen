@@ -99,6 +99,7 @@ export default function VideoEditor() {
 		borderRadius,
 		padding,
 		aspectRatio,
+		fullscreen,
 		webcamLayoutPreset,
 		webcamMaskShape,
 		webcamSizePreset,
@@ -230,6 +231,7 @@ export default function VideoEditor() {
 				motionBlurAmount: normalizedEditor.motionBlurAmount,
 				borderRadius: normalizedEditor.borderRadius,
 				padding: normalizedEditor.padding,
+				fullscreen: normalizedEditor.fullscreen,
 				cropRegion: normalizedEditor.cropRegion,
 				zoomRegions: normalizedEditor.zoomRegions,
 				trimRegions: normalizedEditor.trimRegions,
@@ -299,6 +301,7 @@ export default function VideoEditor() {
 			motionBlurAmount,
 			borderRadius,
 			padding,
+			fullscreen,
 			cropRegion,
 			zoomRegions,
 			trimRegions,
@@ -322,6 +325,7 @@ export default function VideoEditor() {
 		motionBlurAmount,
 		borderRadius,
 		padding,
+		fullscreen,
 		cropRegion,
 		zoomRegions,
 		trimRegions,
@@ -445,6 +449,7 @@ export default function VideoEditor() {
 				motionBlurAmount,
 				borderRadius,
 				padding,
+				fullscreen,
 				cropRegion,
 				zoomRegions,
 				trimRegions,
@@ -505,6 +510,7 @@ export default function VideoEditor() {
 			motionBlurAmount,
 			borderRadius,
 			padding,
+			fullscreen,
 			cropRegion,
 			zoomRegions,
 			trimRegions,
@@ -1367,9 +1373,12 @@ export default function VideoEditor() {
 				const sourceWidth = video.videoWidth || 1920;
 				const sourceHeight = video.videoHeight || 1080;
 				const aspectRatioValue =
-					aspectRatio === "native"
+					fullscreen || aspectRatio === "native"
 						? getNativeAspectRatioValue(sourceWidth, sourceHeight, cropRegion)
 						: getAspectRatioValue(aspectRatio);
+				const effectivePadding = fullscreen ? 0 : padding;
+				const effectiveBorderRadius = fullscreen ? 0 : borderRadius;
+				const effectiveShadowIntensity = fullscreen ? 0 : shadowIntensity;
 
 				// Get preview CONTAINER dimensions for scaling
 				const playbackRef = videoPlaybackRef.current;
@@ -1388,16 +1397,17 @@ export default function VideoEditor() {
 						loop: settings.gifConfig.loop,
 						sizePreset: settings.gifConfig.sizePreset,
 						wallpaper,
+						fullscreen,
 						zoomRegions,
 						trimRegions,
 						speedRegions,
-						showShadow: shadowIntensity > 0,
-						shadowIntensity,
+						showShadow: !fullscreen && shadowIntensity > 0,
+						shadowIntensity: effectiveShadowIntensity,
 						showBlur,
 						motionBlurAmount,
-						borderRadius,
-						padding,
-						videoPadding: padding,
+						borderRadius: effectiveBorderRadius,
+						padding: effectivePadding,
+						videoPadding: effectivePadding,
 						cropRegion,
 						annotationRegions,
 						webcamLayoutPreset,
@@ -1531,15 +1541,16 @@ export default function VideoEditor() {
 						bitrate,
 						codec: "avc1.640033",
 						wallpaper,
+						fullscreen,
 						zoomRegions,
 						trimRegions,
 						speedRegions,
-						showShadow: shadowIntensity > 0,
-						shadowIntensity,
+						showShadow: !fullscreen && shadowIntensity > 0,
+						shadowIntensity: effectiveShadowIntensity,
 						showBlur,
 						motionBlurAmount,
-						borderRadius,
-						padding,
+						borderRadius: effectiveBorderRadius,
+						padding: effectivePadding,
 						cropRegion,
 						annotationRegions,
 						webcamLayoutPreset,
@@ -1615,6 +1626,7 @@ export default function VideoEditor() {
 			videoPath,
 			webcamVideoPath,
 			wallpaper,
+			fullscreen,
 			zoomRegions,
 			trimRegions,
 			speedRegions,
@@ -1838,7 +1850,7 @@ export default function VideoEditor() {
 										className="relative flex justify-center items-center w-auto h-full max-w-full box-border"
 										style={{
 											aspectRatio:
-												aspectRatio === "native"
+												fullscreen || aspectRatio === "native"
 													? getNativeAspectRatioValue(
 															videoPlaybackRef.current?.video?.videoWidth || 1920,
 															videoPlaybackRef.current?.video?.videoHeight || 1080,
@@ -1849,7 +1861,7 @@ export default function VideoEditor() {
 									>
 										<VideoPlayback
 											key={`${videoPath || "no-video"}:${webcamVideoPath || "no-webcam"}`}
-											aspectRatio={aspectRatio}
+											aspectRatio={fullscreen ? "native" : aspectRatio}
 											ref={videoPlaybackRef}
 											videoPath={videoPath || ""}
 											webcamVideoPath={webcamVideoPath || undefined}
@@ -1865,18 +1877,19 @@ export default function VideoEditor() {
 											onPlayStateChange={setIsPlaying}
 											onError={setError}
 											wallpaper={wallpaper}
+											fullscreen={fullscreen}
 											zoomRegions={zoomRegions}
 											selectedZoomId={selectedZoomId}
 											onSelectZoom={handleSelectZoom}
 											onZoomFocusChange={handleZoomFocusChange}
 											onZoomFocusDragEnd={commitState}
 											isPlaying={isPlaying}
-											showShadow={shadowIntensity > 0}
-											shadowIntensity={shadowIntensity}
+											showShadow={!fullscreen && shadowIntensity > 0}
+											shadowIntensity={fullscreen ? 0 : shadowIntensity}
 											showBlur={showBlur}
 											motionBlurAmount={motionBlurAmount}
-											borderRadius={borderRadius}
-											padding={padding}
+											borderRadius={fullscreen ? 0 : borderRadius}
+											padding={fullscreen ? 0 : padding}
 											cropRegion={cropRegion}
 											trimRegions={trimRegions}
 											speedRegions={speedRegions}
@@ -2012,6 +2025,8 @@ export default function VideoEditor() {
 						padding={padding}
 						onPaddingChange={(v) => updateState({ padding: v })}
 						onPaddingCommit={commitState}
+						fullscreen={fullscreen}
+						onFullscreenChange={(v) => pushState({ fullscreen: v })}
 						cropRegion={cropRegion}
 						onCropChange={(r) => pushState({ cropRegion: r })}
 						aspectRatio={aspectRatio}

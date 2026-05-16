@@ -47,7 +47,9 @@
 		"uploadCustom": "Özel Yükle",
 		"gradientLabel": "Gradyan {{index}}",
 		"colorWheel": "Renk çarkı",
-		"colorPalette": "Renk paleti"
+		"colorPalette": "Renk paleti",
+		"fullscreen": "Tam ekran video",
+		"fullscreenHint": "Çıktı video boyutuyla eşleşir, arka plan yok"
 	},
 	"crop": {
 		"title": "Kırpma",

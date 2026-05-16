@@ -47,7 +47,9 @@
 		"uploadCustom": "カスタム画像を読み込む",
 		"gradientLabel": "グラデーション {{index}}",
 		"colorWheel": "カラーホイール",
-		"colorPalette": "カラーパレット"
+		"colorPalette": "カラーパレット",
+		"fullscreen": "全画面ビデオ",
+		"fullscreenHint": "出力はビデオサイズに合わせ、背景なし"
 	},
 	"crop": {
 		"title": "クロップ",

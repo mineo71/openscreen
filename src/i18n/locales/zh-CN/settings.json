@@ -47,7 +47,9 @@
 		"uploadCustom": "上传自定义",
 		"gradientLabel": "渐变 {{index}}",
 		"colorWheel": "颜色轮",
-		"colorPalette": "颜色调色板"
+		"colorPalette": "颜色调色板",
+		"fullscreen": "全屏视频",
+		"fullscreenHint": "输出与视频尺寸一致，无背景"
 	},
 	"crop": {
 		"title": "裁剪",

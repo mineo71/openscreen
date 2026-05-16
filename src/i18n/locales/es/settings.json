@@ -47,7 +47,9 @@
 		"uploadCustom": "Subir personalizado",
 		"gradientLabel": "Degradado {{index}}",
 		"colorWheel": "Rueda de colores",
-		"colorPalette": "Paleta de colores"
+		"colorPalette": "Paleta de colores",
+		"fullscreen": "Video a pantalla completa",
+		"fullscreenHint": "La salida coincide con el tamaño del video, sin fondo"
 	},
 	"crop": {
 		"title": "Recortar",

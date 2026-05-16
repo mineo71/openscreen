@@ -184,6 +184,8 @@ interface SettingsPanelProps {
 	padding?: number;
 	onPaddingChange?: (padding: number) => void;
 	onPaddingCommit?: () => void;
+	fullscreen?: boolean;
+	onFullscreenChange?: (fullscreen: boolean) => void;
 	cropRegion?: CropRegion;
 	onCropChange?: (region: CropRegion) => void;
 	aspectRatio: AspectRatio;
@@ -274,6 +276,8 @@ export function SettingsPanel({
 	padding = 50,
 	onPaddingChange,
 	onPaddingCommit,
+	fullscreen = false,
+	onFullscreenChange,
 	cropRegion,
 	onCropChange,
 	aspectRatio,
@@ -942,7 +946,9 @@ export function SettingsPanel({
 										className="w-full [&_[role=slider]]:bg-[#34B27B] [&_[role=slider]]:border-[#34B27B] [&_[role=slider]]:h-3 [&_[role=slider]]:w-3"
 									/>
 								</div>
-								<div className="p-2 rounded-lg bg-white/5 border border-white/5">
+								<div
+									className={`p-2 rounded-lg bg-white/5 border border-white/5 ${fullscreen ? "opacity-40 pointer-events-none" : ""}`}
+								>
 									<div className="flex items-center justify-between mb-1">
 										<div className="text-[10px] font-medium text-slate-300">
 											{t("effects.shadow")}
@@ -958,10 +964,13 @@ export function SettingsPanel({
 										min={0}
 										max={1}
 										step={0.01}
+										disabled={fullscreen}
 										className="w-full [&_[role=slider]]:bg-[#34B27B] [&_[role=slider]]:border-[#34B27B] [&_[role=slider]]:h-3 [&_[role=slider]]:w-3"
 									/>
 								</div>
-								<div className="p-2 rounded-lg bg-white/5 border border-white/5">
+								<div
+									className={`p-2 rounded-lg bg-white/5 border border-white/5 ${fullscreen ? "opacity-40 pointer-events-none" : ""}`}
+								>
 									<div className="flex items-center justify-between mb-1">
 										<div className="text-[10px] font-medium text-slate-300">
 											{t("effects.roundness")}
@@ -975,28 +984,29 @@ export function SettingsPanel({
 										min={0}
 										max={16}
 										step={0.5}
+										disabled={fullscreen}
 										className="w-full [&_[role=slider]]:bg-[#34B27B] [&_[role=slider]]:border-[#34B27B] [&_[role=slider]]:h-3 [&_[role=slider]]:w-3"
 									/>
 								</div>
 								<div
-									className={`p-2 rounded-lg bg-white/5 border border-white/5 ${webcamLayoutPreset === "vertical-stack" ? "opacity-40 pointer-events-none" : ""}`}
+									className={`p-2 rounded-lg bg-white/5 border border-white/5 ${webcamLayoutPreset === "vertical-stack" || fullscreen ? "opacity-40 pointer-events-none" : ""}`}
 								>
 									<div className="flex items-center justify-between mb-1">
 										<div className="text-[10px] font-medium text-slate-300">
 											{t("effects.padding")}
 										</div>
 										<span className="text-[10px] text-slate-500 font-mono">
-											{webcamLayoutPreset === "vertical-stack" ? "—" : `${padding}%`}
+											{webcamLayoutPreset === "vertical-stack" || fullscreen ? "—" : `${padding}%`}
 										</span>
 									</div>
 									<Slider
-										value={[webcamLayoutPreset === "vertical-stack" ? 0 : padding]}
+										value={[webcamLayoutPreset === "vertical-stack" || fullscreen ? 0 : padding]}
 										onValueChange={(values) => onPaddingChange?.(values[0])}
 										onValueCommit={() => onPaddingCommit?.()}
 										min={0}
 										max={100}
 										step={1}
-										disabled={webcamLayoutPreset === "vertical-stack"}
+										disabled={webcamLayoutPreset === "vertical-stack" || fullscreen}
 										className="w-full [&_[role=slider]]:bg-[#34B27B] [&_[role=slider]]:border-[#34B27B] [&_[role=slider]]:h-3 [&_[role=slider]]:w-3"
 									/>
 								</div>
@@ -1199,142 +1209,159 @@ export function SettingsPanel({
 							</div>
 						</AccordionTrigger>
 						<AccordionContent className="pb-3">
-							<Tabs defaultValue="image" className="w-full">
-								<TabsList className="mb-2 bg-white/5 border border-white/5 p-0.5 w-full grid grid-cols-3 h-7 rounded-lg">
-									<TabsTrigger
-										value="image"
-										className="data-[state=active]:bg-[#34B27B] data-[state=active]:text-white text-slate-400 text-[10px] py-1 rounded-md transition-all"
-									>
-										{t("background.image")}
-									</TabsTrigger>
-									<TabsTrigger
-										value="color"
-										className="data-[state=active]:bg-[#34B27B] data-[state=active]:text-white text-slate-400 text-[10px] py-1 rounded-md transition-all"
-									>
-										{t("background.color")}
-									</TabsTrigger>
-									<TabsTrigger
-										value="gradient"
-										className="data-[state=active]:bg-[#34B27B] data-[state=active]:text-white text-slate-400 text-[10px] py-1 rounded-md transition-all"
-									>
-										{t("background.gradient")}
-									</TabsTrigger>
-								</TabsList>
-
-								<div className="overflow-y-auto custom-scrollbar">
-									<TabsContent value="image" className="mt-0 space-y-2">
-										<input
-											type="file"
-											ref={fileInputRef}
-											onChange={handleImageUpload}
-											accept=".jpg,.jpeg,image/jpeg"
-											className="hidden"
-										/>
-										<Button
-											onClick={() => fileInputRef.current?.click()}
-											variant="outline"
-											className="w-full gap-2 bg-white/5 text-slate-200 border-white/10 hover:bg-[#34B27B] hover:text-white hover:border-[#34B27B] transition-all h-7 text-[10px]"
+							<div className="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/5 mb-2">
+								<div>
+									<div className="text-[10px] font-medium text-slate-300">
+										{t("background.fullscreen")}
+									</div>
+									<div className="text-[9px] text-slate-500 mt-0.5">
+										{t("background.fullscreenHint")}
+									</div>
+								</div>
+								<Switch
+									checked={fullscreen}
+									onCheckedChange={(v) => onFullscreenChange?.(v)}
+									className="data-[state=checked]:bg-[#34B27B] scale-90"
+								/>
+							</div>
+							<div className={fullscreen ? "opacity-40 pointer-events-none" : ""}>
+								<Tabs defaultValue="image" className="w-full">
+									<TabsList className="mb-2 bg-white/5 border border-white/5 p-0.5 w-full grid grid-cols-3 h-7 rounded-lg">
+										<TabsTrigger
+											value="image"
+											className="data-[state=active]:bg-[#34B27B] data-[state=active]:text-white text-slate-400 text-[10px] py-1 rounded-md transition-all"
 										>
-											<Upload className="w-3 h-3" />
-											{t("background.uploadCustom")}
-										</Button>
+											{t("background.image")}
+										</TabsTrigger>
+										<TabsTrigger
+											value="color"
+											className="data-[state=active]:bg-[#34B27B] data-[state=active]:text-white text-slate-400 text-[10px] py-1 rounded-md transition-all"
+										>
+											{t("background.color")}
+										</TabsTrigger>
+										<TabsTrigger
+											value="gradient"
+											className="data-[state=active]:bg-[#34B27B] data-[state=active]:text-white text-slate-400 text-[10px] py-1 rounded-md transition-all"
+										>
+											{t("background.gradient")}
+										</TabsTrigger>
+									</TabsList>
 
-										<div className="grid grid-cols-7 gap-1.5">
-											{customImages.map((imageUrl, idx) => {
-												const isSelected = selected === imageUrl;
-												return (
-													<div
-														key={`custom-${idx}`}
-														className={cn(
-															"aspect-square w-9 h-9 rounded-md border-2 overflow-hidden cursor-pointer transition-all duration-200 relative group shadow-sm",
-															isSelected
-																? "border-[#34B27B] ring-1 ring-[#34B27B]/30"
-																: "border-white/10 hover:border-[#34B27B]/40 opacity-80 hover:opacity-100 bg-white/5",
-														)}
-														style={{
-															backgroundImage: `url(${imageUrl})`,
-															backgroundSize: "cover",
-															backgroundPosition: "center",
-														}}
-														onClick={() => onWallpaperChange(imageUrl)}
-														role="button"
-													>
-														<button
-															onClick={(e) => handleRemoveCustomImage(imageUrl, e)}
-															className="absolute top-0.5 right-0.5 w-3 h-3 bg-red-500/90 hover:bg-red-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10"
+									<div className="overflow-y-auto custom-scrollbar">
+										<TabsContent value="image" className="mt-0 space-y-2">
+											<input
+												type="file"
+												ref={fileInputRef}
+												onChange={handleImageUpload}
+												accept=".jpg,.jpeg,image/jpeg"
+												className="hidden"
+											/>
+											<Button
+												onClick={() => fileInputRef.current?.click()}
+												variant="outline"
+												className="w-full gap-2 bg-white/5 text-slate-200 border-white/10 hover:bg-[#34B27B] hover:text-white hover:border-[#34B27B] transition-all h-7 text-[10px]"
+											>
+												<Upload className="w-3 h-3" />
+												{t("background.uploadCustom")}
+											</Button>
+
+											<div className="grid grid-cols-7 gap-1.5">
+												{customImages.map((imageUrl, idx) => {
+													const isSelected = selected === imageUrl;
+													return (
+														<div
+															key={`custom-${idx}`}
+															className={cn(
+																"aspect-square w-9 h-9 rounded-md border-2 overflow-hidden cursor-pointer transition-all duration-200 relative group shadow-sm",
+																isSelected
+																	? "border-[#34B27B] ring-1 ring-[#34B27B]/30"
+																	: "border-white/10 hover:border-[#34B27B]/40 opacity-80 hover:opacity-100 bg-white/5",
+															)}
+															style={{
+																backgroundImage: `url(${imageUrl})`,
+																backgroundSize: "cover",
+																backgroundPosition: "center",
+															}}
+															onClick={() => onWallpaperChange(imageUrl)}
+															role="button"
 														>
-															<X className="w-2 h-2 text-white" />
-														</button>
-													</div>
-												);
-											})}
+															<button
+																onClick={(e) => handleRemoveCustomImage(imageUrl, e)}
+																className="absolute top-0.5 right-0.5 w-3 h-3 bg-red-500/90 hover:bg-red-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10"
+															>
+																<X className="w-2 h-2 text-white" />
+															</button>
+														</div>
+													);
+												})}
 
-											{WALLPAPER_PATHS.map((canonicalPath, i) => {
-												const previewUrl = wallpaperPreviewUrls[i] ?? canonicalPath;
-												const isSelected = selected === canonicalPath;
-												return (
+												{WALLPAPER_PATHS.map((canonicalPath, i) => {
+													const previewUrl = wallpaperPreviewUrls[i] ?? canonicalPath;
+													const isSelected = selected === canonicalPath;
+													return (
+														<div
+															key={canonicalPath}
+															className={cn(
+																"aspect-square w-9 h-9 rounded-md border-2 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm",
+																isSelected
+																	? "border-[#34B27B] ring-1 ring-[#34B27B]/30"
+																	: "border-white/10 hover:border-[#34B27B]/40 opacity-80 hover:opacity-100 bg-white/5",
+															)}
+															style={{
+																backgroundImage: `url(${previewUrl})`,
+																backgroundSize: "cover",
+																backgroundPosition: "center",
+															}}
+															onClick={() => onWallpaperChange(canonicalPath)}
+															role="button"
+														/>
+													);
+												})}
+											</div>
+										</TabsContent>
+
+										<TabsContent value="color" className="mt-0">
+											<ColorPicker
+												selectedColor={selectedColor}
+												colorPalette={colorPalette}
+												translations={{
+													colorWheel: t("background.colorWheel"),
+													colorPalette: t("background.colorPalette"),
+												}}
+												onUpdateColor={(color) => {
+													setSelectedColor(color);
+													onWallpaperChange(color);
+												}}
+											/>
+										</TabsContent>
+
+										<TabsContent value="gradient" className="mt-0">
+											<div className="grid grid-cols-7 gap-1.5">
+												{GRADIENTS.map((g, idx) => (
 													<div
-														key={canonicalPath}
+														key={g}
 														className={cn(
 															"aspect-square w-9 h-9 rounded-md border-2 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm",
-															isSelected
+															gradient === g
 																? "border-[#34B27B] ring-1 ring-[#34B27B]/30"
 																: "border-white/10 hover:border-[#34B27B]/40 opacity-80 hover:opacity-100 bg-white/5",
 														)}
-														style={{
-															backgroundImage: `url(${previewUrl})`,
-															backgroundSize: "cover",
-															backgroundPosition: "center",
+														style={{ background: g }}
+														aria-label={t("background.gradientLabel", {
+															index: idx + 1,
+														})}
+														onClick={() => {
+															setGradient(g);
+															onWallpaperChange(g);
 														}}
-														onClick={() => onWallpaperChange(canonicalPath)}
 														role="button"
 													/>
-												);
-											})}
-										</div>
-									</TabsContent>
-
-									<TabsContent value="color" className="mt-0">
-										<ColorPicker
-											selectedColor={selectedColor}
-											colorPalette={colorPalette}
-											translations={{
-												colorWheel: t("background.colorWheel"),
-												colorPalette: t("background.colorPalette"),
-											}}
-											onUpdateColor={(color) => {
-												setSelectedColor(color);
-												onWallpaperChange(color);
-											}}
-										/>
-									</TabsContent>
-
-									<TabsContent value="gradient" className="mt-0">
-										<div className="grid grid-cols-7 gap-1.5">
-											{GRADIENTS.map((g, idx) => (
-												<div
-													key={g}
-													className={cn(
-														"aspect-square w-9 h-9 rounded-md border-2 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm",
-														gradient === g
-															? "border-[#34B27B] ring-1 ring-[#34B27B]/30"
-															: "border-white/10 hover:border-[#34B27B]/40 opacity-80 hover:opacity-100 bg-white/5",
-													)}
-													style={{ background: g }}
-													aria-label={t("background.gradientLabel", {
-														index: idx + 1,
-													})}
-													onClick={() => {
-														setGradient(g);
-														onWallpaperChange(g);
-													}}
-													role="button"
-												/>
-											))}
-										</div>
-									</TabsContent>
-								</div>
-							</Tabs>
+												))}
+											</div>
+										</TabsContent>
+									</div>
+								</Tabs>
+							</div>
 						</AccordionContent>
 					</AccordionItem>
 				</Accordion>

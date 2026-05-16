@@ -54,7 +54,9 @@
 		"uploadCustom": "Téléverser une image",
 		"gradientLabel": "Dégradé {{index}}",
 		"colorWheel": "Roue chromatique",
-		"colorPalette": "Palette de couleurs"
+		"colorPalette": "Palette de couleurs",
+		"fullscreen": "Vidéo plein écran",
+		"fullscreenHint": "La sortie correspond à la taille de la vidéo, sans arrière-plan"
 	},
 	"crop": {
 		"title": "Recadrage",
